@@ -1,0 +1,54 @@
+@local = http://localhost:5299
+@nube  = https://servitec-api.onrender.com
+
+# Deja activa UNA sola de las dos:
+@host = {{local}}
+# @host = {{nube}}
+
+### 1. Salud del servicio (público)
+GET {{host}}/api/salud
+
+### 2. Prueba de Puerta Cerrada: sin token debe responder 401 Unauthorized
+GET {{host}}/api/ordenes
+
+### 3. Login como técnico Carlos (contraseña: ServiTec123)
+# @name loginCarlos
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "usuario": "carlos", "clave": "ServiTec123" }
+
+### 4. Órdenes de Carlos (solo las suyas, desde el claim tecnico_id)
+GET {{host}}/api/ordenes
+Authorization: Bearer {{loginCarlos.response.body.token}}
+
+### 4b. Puerta Cerrada (parámetro en URL ignorado): aunque mande ?tecnicoId=2, devuelve SOLO las de Carlos
+GET {{host}}/api/ordenes?tecnicoId=2
+Authorization: Bearer {{loginCarlos.response.body.token}}
+
+### 5. Orden ajena (Id 4 pertenece a Elena): debe responder 404 Not Found (no 403)
+GET {{host}}/api/ordenes/4
+Authorization: Bearer {{loginCarlos.response.body.token}}
+
+### 6. Rol insuficiente: Carlos (tecnico) pide /api/ordenes/todas -> debe responder 403 Forbidden
+GET {{host}}/api/ordenes/todas
+Authorization: Bearer {{loginCarlos.response.body.token}}
+
+### 7. Login como Supervisor Roberto (contraseña: ServiTec123)
+# @name loginAdmin
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "usuario": "admin", "clave": "ServiTec123" }
+
+### 8. Supervisor pide /api/ordenes/todas -> 200 OK con todas las órdenes del taller
+GET {{host}}/api/ordenes/todas
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+### 9. Verificar que /api/tecnicos NO expone ClaveHash
+GET {{host}}/api/tecnicos
+Authorization: Bearer {{loginCarlos.response.body.token}}
+
+### 10. Intentar eliminar orden ya Reparada (Id 3) -> 409 Conflict (regla de garantía/cobro)
+DELETE {{host}}/api/ordenes/3
+Authorization: Bearer {{loginCarlos.response.body.token}}

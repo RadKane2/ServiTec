@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ServiTecApp.ViewModels"
+             x:DataType="vm:OrdenDetalleViewModel"
+             x:Class="ServiTecApp.Views.OrdenDetallePage"
+             Title="Detalle y Edición">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+
+            <!-- Encabezado con folio, estado y fecha convertida de UTC a local -->
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Border Grid.Column="0" BackgroundColor="#0F4C5C" Padding="10,4" StrokeShape="RoundRectangle 8">
+                    <Label Text="{Binding Orden.Folio}" TextColor="White" FontAttributes="Bold" />
+                </Border>
+                <Label Grid.Column="1"
+                       Text="{Binding Orden.ModificadoEn, Converter={StaticResource UtcALocal}, StringFormat='Act: {0:dd/MM HH:mm}'}"
+                       Style="{StaticResource TextoSecundario}" VerticalOptions="Center" />
+                <Label Grid.Column="2"
+                       Text="{Binding Orden.Estado, Converter={StaticResource EstadoATexto}}"
+                       TextColor="{Binding Orden.Estado, Converter={StaticResource EstadoAColor}}"
+                       FontAttributes="Bold" VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="{Binding MensajeEstado}" TextColor="#C62828" FontSize="13" />
+            <ActivityIndicator IsRunning="{Binding IsGuardando}" IsVisible="{Binding IsGuardando}" />
+
+            <!-- CRUD Update: Edición de datos de la orden -->
+            <Border Padding="14" StrokeShape="RoundRectangle 12" Style="{StaticResource TarjetaResumen}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Datos del servicio (Editable)" FontAttributes="Bold" TextColor="#0F4C5C" />
+                    <Entry Placeholder="Cliente" Text="{Binding ClienteEdit}" />
+                    <Entry Placeholder="Dirección" Text="{Binding DireccionEdit}" />
+                    <Entry Placeholder="Equipo" Text="{Binding EquipoEdit}" />
+                    <Editor Placeholder="Descripción de la falla" Text="{Binding FallaEdit}" HeightRequest="68" />
+                    <Button Text="Guardar cambios de datos" Command="{Binding GuardarDatosCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Diagnóstico y transiciones de estado con CanExecute (sin BackgroundColor en línea para respetar Disabled) -->
+            <Border Padding="14" StrokeShape="RoundRectangle 12" Style="{StaticResource TarjetaResumen}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Dictamen técnico y cambio de estado" FontAttributes="Bold" TextColor="#E36414" />
+                    <Label Text="Regla de dominio: escribe al menos 10 caracteres de diagnóstico o motivo para habilitar Reparada o No resuelta."
+                           Style="{StaticResource TextoSecundario}" FontSize="12" />
+                    <Editor Placeholder="Escribe el diagnóstico técnico, piezas usadas o razón de no resolución..."
+                            Text="{Binding Diagnostico}"
+                            HeightRequest="80" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                        <Button Grid.Row="0" Grid.Column="0"
+                                Text="Iniciar revisión"
+                                Command="{Binding IniciarDiagnosticoCommand}" />
+                        <Button Grid.Row="0" Grid.Column="1"
+                                Text="Marcar reparada"
+                                Command="{Binding MarcarReparadaCommand}" />
+                        <Button Grid.Row="1" Grid.Column="0"
+                                Text="Marcar no resuelta"
+                                Command="{Binding MarcarNoResueltaCommand}" />
+                        <Button Grid.Row="1" Grid.Column="1"
+                                Text="Reabrir orden"
+                                Command="{Binding ReabrirOrdenCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- CRUD Delete: deshabilitado automáticamente con CanExecute si la orden ya está Reparada -->
+            <Button Text="Eliminar orden de servicio"
+                    Command="{Binding EliminarOrdenCommand}" />
+            <Label Text="* Las órdenes ya reparadas no pueden eliminarse por regla de garantía y cobro."
+                   Style="{StaticResource TextoSecundario}" FontSize="11" HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

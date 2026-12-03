@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ServiTecApp.SplashPage"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="#0F4C5C">
+
+    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
+        <Image Source="marca_servitec.png" WidthRequest="110" HeightRequest="110" />
+        <Label Text="ServiTec Campo"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center" />
+        <Label Text="Mantenimiento y Soporte Técnico en Sitio"
+               FontSize="14"
+               TextColor="#FFB74D"
+               HorizontalOptions="Center" />
+        <ActivityIndicator IsRunning="True" Color="#E36414" Margin="0,12,0,0" />
+    </VerticalStackLayout>
+
+</ContentPage>

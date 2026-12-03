@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ServiTecApp.ViewModels"
+             x:DataType="vm:NuevaOrdenViewModel"
+             x:Class="ServiTecApp.Views.NuevaOrdenPage"
+             Title="Nueva Orden de Servicio">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Registrar reporte de servicio" FontSize="20" FontAttributes="Bold" />
+            <Label Text="Completa los campos obligatorios para habilitar el botón de registro."
+                   Style="{StaticResource TextoSecundario}" />
+
+            <Label Text="Cliente o empresa *" FontAttributes="Bold" />
+            <Entry Placeholder="Ej. Farmacia Guadalajara Suc. Patria" Text="{Binding Cliente}" />
+
+            <Label Text="Dirección del sitio *" FontAttributes="Bold" />
+            <Entry Placeholder="Ej. Av. Patria 1850, Zapopan" Text="{Binding Direccion}" />
+
+            <Label Text="Equipo a revisar *" FontAttributes="Bold" />
+            <Entry Placeholder="Ej. Minisplit Carrier 3 Ton / Router Cisco" Text="{Binding Equipo}" />
+
+            <Label Text="Descripción de la falla *" FontAttributes="Bold" />
+            <Editor Placeholder="Describe el síntoma reportado por el cliente..."
+                    Text="{Binding DescripcionFalla}"
+                    HeightRequest="90" />
+
+            <!-- Selector de asignación visible únicamente para el rol Supervisor -->
+            <VerticalStackLayout Spacing="6" IsVisible="{Binding EsSupervisor}">
+                <Label Text="Asignar técnico (Solo Supervisor)" FontAttributes="Bold" TextColor="#E36414" />
+                <Picker Title="Selecciona un técnico"
+                        ItemsSource="{Binding TecnicosDisponibles}"
+                        ItemDisplayBinding="{Binding Nombre}"
+                        SelectedItem="{Binding TecnicoSeleccionado}" />
+            </VerticalStackLayout>
+
+            <Label Text="{Binding MensajeError}" TextColor="#C62828" FontSize="13" />
+
+            <!-- Botón gobernado automáticamente por CanExecute (PuedeCrearOrden) -->
+            <Button Text="Crear orden de servicio"
+                    Command="{Binding CrearOrdenCommand}" />
+
+            <ActivityIndicator IsRunning="{Binding IsGuardando}" IsVisible="{Binding IsGuardando}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

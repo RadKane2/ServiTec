@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ServiTecApp.ViewModels"
+             x:DataType="vm:LoginViewModel"
+             x:Class="ServiTecApp.Views.LoginPage"
+             Title="Iniciar sesión"
+             BackgroundColor="#1B263B">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="18" VerticalOptions="Center">
+
+            <Image Source="marca_servitec.png" WidthRequest="84" HeightRequest="84" HorizontalOptions="Center" />
+
+            <Label Text="ServiTec Campo"
+                   TextColor="White"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Gestión de Órdenes de Servicio Técnico"
+                   TextColor="#FFB74D"
+                   FontSize="15"
+                   HorizontalOptions="Center" />
+
+            <Border Padding="14,4" StrokeShape="RoundRectangle 10"
+                    BackgroundColor="#0F172A" Stroke="#2A9D8F">
+                <Entry Placeholder="Usuario (carlos, elena o admin)"
+                       PlaceholderColor="#94A3B8"
+                       TextColor="White"
+                       Text="{Binding Usuario}"
+                       AutoCapitalization="None" />
+            </Border>
+
+            <Border Padding="14,4" StrokeShape="RoundRectangle 10"
+                    BackgroundColor="#0F172A" Stroke="#2A9D8F">
+                <Entry Placeholder="Contraseña"
+                       PlaceholderColor="#94A3B8"
+                       TextColor="White"
+                       Text="{Binding Clave}"
+                       IsPassword="True" />
+            </Border>
+
+            <Label Text="{Binding MensajeError}"
+                   TextColor="#EF5350"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" />
+
+            <Button Text="Entrar al sistema"
+                    Command="{Binding IniciarSesionCommand}"
+                    BackgroundColor="#E36414"
+                    TextColor="White"
+                    FontAttributes="Bold" />
+
+            <ActivityIndicator IsRunning="{Binding EstaEntrando}"
+                               IsVisible="{Binding EstaEntrando}"
+                               Color="#FFB74D"
+                               HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
