@@ -10,7 +10,7 @@
     <ScrollView>
         <VerticalStackLayout Padding="30" Spacing="18" VerticalOptions="Center">
 
-            <Image Source="marca_servitec.png" WidthRequest="84" HeightRequest="84" HorizontalOptions="Center" />
+            <Image Source="logo_servitec.png" WidthRequest="96" HeightRequest="96" HorizontalOptions="Center" />
 
             <Label Text="ServiTec Campo"
                    TextColor="White"

@@ -6,7 +6,7 @@
              BackgroundColor="#0F4C5C">
 
     <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="16">
-        <Image Source="marca_servitec.png" WidthRequest="110" HeightRequest="110" />
+        <Image Source="logo_servitec.png" WidthRequest="120" HeightRequest="120" />
         <Label Text="ServiTec Campo"
                FontSize="30"
                FontAttributes="Bold"
