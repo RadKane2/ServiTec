@@ -43,6 +43,9 @@ El sistema sigue una arquitectura distribuida de **tres niveles** con separació
 
 ## 4. Contrato de la REST API (`ServiTec.Api`)
 
+- **URL pública desplegada en Render (HTTPS)**: `https://servitec-2dxd.onrender.com`
+- **Repositorio GitHub**: `https://github.com/RadKane2/ServiTec`
+
 Todas las marcas de tiempo se almacenan y transmiten en **UTC** y se convierten a hora local únicamente al mostrar o calcular cortes de calendario (`UTCaLocal`).
 
 | Verbo | Ruta | Acceso | Códigos HTTP | Respuesta |

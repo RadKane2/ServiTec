@@ -1,9 +1,9 @@
 @local = http://localhost:5299
-@nube  = https://servitec-api.onrender.com
+@nube  = https://servitec-2dxd.onrender.com
 
 # Deja activa UNA sola de las dos:
-@host = {{local}}
-# @host = {{nube}}
+@host = {{nube}}
+# @host = {{local}}
 
 ### 1. Salud del servicio (público)
 GET {{host}}/api/salud

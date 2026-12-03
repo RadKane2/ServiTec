@@ -3,8 +3,8 @@ namespace ServiTecApp.Services;
 public static class ApiConfig
 {
     // true = API desplegada en Render · false = API local en puerto 5299
-    private const bool UsarNube = false;
-    private const string UrlNube = "https://servitec-api.onrender.com/";
+    private const bool UsarNube = true;
+    private const string UrlNube = "https://servitec-2dxd.onrender.com/";
 
     public static string BaseUrl => UsarNube
         ? UrlNube
