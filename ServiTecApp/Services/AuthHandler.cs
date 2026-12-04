@@ -1,8 +1,12 @@
+using System.Diagnostics;
 using System.Net.Http;
 using System.Net.Http.Headers;
 
 namespace ServiTecApp.Services;
 
+// DebuggerNonUserCode evita que el depurador de Visual Studio pause aquí
+// antes de que la excepción llegue al try/catch del ViewModel (ej. en Modo Avión o Timeout).
+[DebuggerNonUserCode]
 public class AuthHandler : DelegatingHandler
 {
     private readonly SesionActual _sesion;

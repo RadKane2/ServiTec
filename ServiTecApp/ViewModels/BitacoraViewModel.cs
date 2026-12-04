@@ -37,7 +37,7 @@ public partial class BitacoraViewModel : ObservableObject
         {
             EstaCargando = true;
             MensajeEstado = string.Empty;
-            RolActualTexto = $"Usuario: {_sesion.Nombre} · Rol activo en token: {_sesion.Rol}";
+            RolActualTexto = $"Usuario: {_sesion.Nombre} ({(_sesion.EsSupervisor ? "Supervisor" : "Técnico")})";
 
             var todasMias = await _api.ObtenerOrdenesAsync();
 
@@ -68,7 +68,7 @@ public partial class BitacoraViewModel : ObservableObject
             else
             {
                 OrdenesGlobalesSupervisor.Clear();
-                MensajeSupervisor = "Iniciaste sesión como 'tecnico'. Si intentas consultar el tablero global de supervisor abajo, la API responderá 403 Forbidden.";
+                MensajeSupervisor = "No puedes entrar a consultar las órdenes globales.";
             }
         }
         catch (HttpRequestException ex)
@@ -97,12 +97,12 @@ public partial class BitacoraViewModel : ObservableObject
             foreach (var o in globales)
                 OrdenesGlobalesSupervisor.Add(o);
 
-            MensajeSupervisor = $"Acceso Supervisor autorizado (200 OK): viendo {globales.Count} órdenes totales del taller.";
+            MensajeSupervisor = $"Mostrando {globales.Count} órdenes totales del taller.";
         }
         catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Forbidden)
         {
             OrdenesGlobalesSupervisor.Clear();
-            MensajeSupervisor = "⛔ Acceso denegado por la API (403 Forbidden): tu token tiene rol 'tecnico' y este endpoint exige rol 'supervisor'.";
+            MensajeSupervisor = "⛔ No puedes entrar a consultar (acceso exclusivo para Supervisor).";
         }
         catch (HttpRequestException ex)
         {

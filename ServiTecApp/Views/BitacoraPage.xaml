@@ -56,7 +56,7 @@
             <BoxView HeightRequest="1" Margin="0,4" />
 
             <!-- Sección de Autorización por Roles (tecnico vs supervisor) -->
-            <Label Text="Tablero Global de Supervisión (GET /api/ordenes/todas)"
+            <Label Text="Tablero Global de Supervisión"
                    FontSize="16" FontAttributes="Bold" />
             <Button Text="Consultar todas las órdenes del taller"
                     Command="{Binding ConsultarTableroSupervisorCommand}" />
